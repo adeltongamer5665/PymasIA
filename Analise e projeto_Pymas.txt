@@ -1,0 +1,12 @@
+Analise e projeto do Pymas AI
+
+Conceito:
+O Pymas é um agente visual de inteligência artificial com um visual Furry Protogen. 
+
+Analise:
+O Pymas AI, Vai falar, mudar de expressão a cada virgula e pode ser até mesmo interagível ao passar o mouse sobre a cabeça dele, 
+basicamente uma aplicação integrada com IA.
+Ferramentas de desenvolvimento:Python
+Ferramentas modulares que serão usados: 
+o Ollama como AI locally, Pathlib, pode ser usado Platform(Para voz tanto no linux quanto no 
+windows, mas irei colocar uma nova API para speech personalizado),Tkinter, (random e time normal pra python)
