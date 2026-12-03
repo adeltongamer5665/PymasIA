@@ -6,7 +6,135 @@ O Pymas é um agente visual de inteligência artificial com um visual Furry Prot
 Analise:
 O Pymas AI, Vai falar, mudar de expressão a cada virgula e pode ser até mesmo interagível ao passar o mouse sobre a cabeça dele, 
 basicamente uma aplicação integrada com IA.
-Ferramentas de desenvolvimento:Python
+
+Ferramentas de desenvolvimento:
+Python, Vs code, .Venv, Docs Tkinter & Ollama
+
 Ferramentas modulares que serão usados: 
-o Ollama como AI locally, Pathlib, pode ser usado Platform(Para voz tanto no linux quanto no 
-windows, mas irei colocar uma nova API para speech personalizado),Tkinter, (random e time normal pra python)
+o Ollama como AI locally, JSON, Pathlib, pode ser usado Platform(Para voz tanto no linux quanto no 
+windows, mas posso colocar uma nova API para speech personalizado),Tkinter, (random e time normal pra python)
+
+Estrutura/Analise de requisitos funcionais:
+Nele teremos uma modularização das partes da aplicação, para manter um estrutura simples e legível, com o POO, vamos separar...
+Back que é motherclass, Front(Back) que é Subclass da Back() contendo *args e **kwargs, e a Pymas, que irá herdar Front(Back),
+para a execução/preparação de toda a aplicação. 
+Indo para o Back, nos teremos, Funcionamento da IA, Speech e System read usando platform(Lendo o System),
+no Front(back), teremos o Tkinter e sua dependências para o funcionamento adequado do front end, e por ultimo o Pymas(Front), que terá
+a execução e preparação das duas class, o Pymas(Front) é como um main(), só que ele não será o principal, por que o principal é a main() e main() pode receber outros
+tipo de aplicações semelhantes. 
+Inclusive, isso abre margem pra possiveis updates de personalização manual em cima dessas visual agents ia, aonde você pode declarar assets extras e configuração de classes distintas pra criação de multiplos agentes visuais
+furries, exigindo uma manutenção adaptativa sobre os assets, dependendo do caso Ex: tamanho de imagens, mas isso será futuramente resolvido.
+
+Projeto:
+Começando pela Motherclass, Back, ela terá um init com partes separadas de IA e do Speech
+quando um init tem além de atributos, ele tem métodos com () é por que
+essas funcionalidades precisam ser executadas com propriedade e sem alternativa, ou seja, 
+independente do caso, o init irá executar aquelas funcionalidades.  
+Ex:
+
+class
+    init()
+        _SpeakerWD is None
+        reserva = str
+        sistema = system()
+        voz()
+        voz_sistema()
+        voz_responder()
+
+        prompt = prompt(True)
+        __modelo = "llama2.3"
+        rodar_IA(prompt, __modelo)
+
+Indo para o caso da voz, ele será uma função de informação, aonde só é entrar uma informação, não fazer tudo uma configuração espefica para o seu uso, 
+
+iremos usar platform.system() para colocar o nome do OS (Linux ou Windows) em uma variavél, e com essa variavél usaremos para comparar
+nomes dos sistemas, 
+
+se OS for linux, ele entra no def linux_voz(texto_pymas), ele irá executar o import os e irá executar o os.system(f"espeak....{texto}"), 
+
+Por outro lado, 
+se o OS for Windows, ele entra em uma def windows_voz(texto_pymas), ele irá importar o win32com.client verifica se o _SpeakerWD is None, se sim, ele vai atribuir win32.client.Dispatch("SAPI.Spvoice") à _SpeakerWD, mas porque nós não atribuimos esse valor lá no init? e colocamos o _SpeakerWD como None? por que isso é uma questão de compatibilidade(verificar se é possivel executar aquilo nesse sistema), estabilidade(manter uma estruta organizada e simplificada) e otimização(isso é uma economia de processamento do hardware, só pra não ter que atribuir uma variavél inutil e que consome espaço, caso o sistema não seja Windows), ao final do def windows_voz(texto_pymas), ele vai executar a _SpeakerWD.Speak(texto_pymas),
+
+E em ultimo caso, se o OS não for nem Linux nem Windows, ele irá usar um Else pra dizer que o sistema não condiz com os requisitos.
+========================================================================
+Em parte da IA, usaremos o import ollama, 
+
+(uma nota rápida, o meu planejamento inicial era usar um Model que criei localmente usando o Ollama com Modelfile, só que...
+usar dessa maneira exige a configuração e criação do modelo no dispositivo, então, comparando import ollama e import pymas.ollama com Modelfile, o ollama puro ganha nesse caso, por ser feito em tempo real no mesmo código sem a necessidade de fazer uma configuração e Download de uma IA locally de 2Gb por 20 minutos no seu PC.)
+
+O ollama usa Json Schema para dizer ao python que é pra executar algo, Pelo Json ser o Schema, ele tem uma vantagem em ser mais dinâmico por parte de tipagem (integer, bool, object ou funções paralelas) e ele pode ser validado sem ser barrado.
+
+Sobre a estrutura da parte da IA, Primeiro devemos fazer uma analise de requisitos não-funcionais da parte da IA.
+
+São criados Três Var Json
+Schema_encerrar:
+que tem como objetivo emitir uma mensagem ao Python que ele deve executar algo, como nesse caso, ele fala isso com um bool
+
+System_chat:
+É o prompt de como será o comportamento da IA, suas características e regras.
+
+System_classificador:
+É um prompt descrevendo como deve ser usando o Tool calling, ou seja a ferramenta que o Ollama usa pra comunicar algo para o Python.
+
+Temos duas funções na parte da IA, O deve_encerrar() e o responder(), no começo da estrutura da IA, é criada uma variável historico dict[list] para receber o historico de informações feita em uma formatação que o Ollama entende, como model, format e message. 
+o deve_encerrar() recebe em seu paramêtro, o historico e a ultima mensagem do usuario, na função é criado uma variavel contexto_recente que recebe os ultimos 6 valores do historico [-6:].
+A seguir, uma variavel msg_avaliador que seu objetivo é juntar o conteúdo do system(IA) com o Json (que tem um prompt pra verificar a mensagem do usuario) e o contexto_recente, e outra parte da variável tem o "user" que tem a ultima mensagem com um fstring dizendo que o programa deve ser encerrar e dizendo pro ollama só responder com json.
+em seguida uma variavel resp recebe o ollama.chat com o msg_avaliador no message, o Schema_encerrar como format e o options pra deixar a temperatura(criatividade) no 0 (por que a criatividade que tem está no 0? por que é pra ele ter o total de precisão e só responder com quase nada, por que aqui não é a IA em si que o usuario vai conversar, essa parte da IA no deve_encerrar() é só pra dizer que algo deve executar).
+E por ultimo, é atribuido em uma variável dados, um json.load do resp.content.message que pega o valor da mensagem "seca" da variavel ollama.chat que fizemos anteriormente, depois é retornado da função uma formatação com o método bool com a variavel dados, usando um dados.get("encerrar", False) (Resultado: True OU False). 
+
+Essa foi a deve_encerrar, agora vamos pra responder() de verdade...
+
+A responder() só vai levar o historico em seu paramêtro, a responder() é o modelo de IA falando puro, é esse que fala diretamente ao usuário, então ele é um função normal, aonde é feito uma variavel resp(lembrando as funções deve_encerrar e responder() são distintas, então elas não compartilham uma variavel de mesmo nome criada em uma função, a não ser que será uma variável self ou uma variavel global) Essa variável resp recebe o Ollama.chat com o nome do modelo"llama2.3", messages="system", "content": SYSTEM_CHAT}, *historico] <-- pega todo o historico das conversar do usuario e do agente system, e a temperature(0.7).
+Ao final da função ele retorna a resposta da IA com resp.message.content.
+
+Essa foi a parte do Back, indo para o Front...
+========================================================================
+Indo para a parte do Front, ela é uma classe que herdar tudo da class Back.
+
+Ele terá toda as sua estrutura de Tkinter normal com a tela no canto inferior direito.
+
+root = Tk()
+class 
+    init
+        var_tk()
+        root.geometry(...)
+        root.config(...)
+        root.resizable(False, False)
+      
+        root.update()
+        root.mainloop()
+    def var_tk()
+        img_pymas = {
+        "pymas_normal":...
+        "pymas_bravo":...
+        "pymas_feliz":...
+        "pymas_vergonha":...        
+        }
+
+E ele irá atribuir todas as imagens da pasta mascot(Como eu havia dito lá em cima, você pode colocar outros assets e configurar no código os seus destinatários) em uma dict do tipo file= e pathlib, ao declarar tudo, ele irá executar com a imagem(expressão) normal do pymas, Você pode fazer uma carinho passando a mão em cima dele para ver o jeito dele, isso é possivel por causa do bind e da função que é ativada que é um config ou geometry, depois, um string que no caso é o resp.message.content, ou seja o return da função responder(), ele irá fazer uma split da string com paramêtro (","), e em um for, ele vai mudar de expressão a cada vírgula,
+
+lógica do mudar de expressão/pymas_face.config(image=img_pymas["pymas_..."])
+
+-Declarar string splited // ["Oi","Eu sou o Pymas","Sua IA visual agent local"] e isso não é uma variável definida, ou seja ela não é esse valor pra sempre, ela é uma constante que recebe o texto da IA.
+-De cada item no string splited // laço de repetição sobre todos os elementos da variavel composta acima...
+-Mudar de expressão // com pymas_face.config(image=...) e .pack()
+^^ precisa ter uma lógica que tem que usar certas imagens e não pode repiti-las consecutivas vezes: Ex images:2_1_1 não pode, tem que ser images:2_1_2.
+
+
+reserva = ""
+------
+ponto de partida
+    enquanto True <--------------------------------------------|
+        actual_img = random(img_pymas)                         |
+            se o valor de actual_img for diferente de reserva  |
+                break/Quebre o laço de repetição               |
+            se não                                             |
+                continue---------------------------------------|
+    reserva = o valor de actual_img
+    pymas_face.pack(actual_img)
+termino // nesse caso ele irá voltar pro ponto de partida o tanto de vezes que a string tem slices ex: ["Oi","Eu sou o Pymas","Sua IA visual agent local"] ele terá que fazer o laço 3x
+
+-Speech cada item da string splited \\ ele é a parte final dessa lógica que acabamos de fazer acima, a cada palavra que sair de uma indice no for da lista string splited, ele vai falar.
+========================================================================
+indo para ultima parte, a class Pymas que vai executar as duas ultimas classes e será meio que um orquestrador de toda aplicação, ele pode ser configurado da maneira que o usuário queira, pois ele vai ter paramêtros do caminho dos assets.
+Ele criará um historico list que tem uma estrutura de dict dentro e receberá um paramêtro vazio, uma variável que receberá um booleano False, depois ele irá entrar em um while True que vai ter tudos os elementos passados necessarios, tipo a mensagem do usuário é mandada para o Ollama e ele responde, com essa resposta em uma variável nós fazermos um split dela por "," e essa variável vira uma lista e com essa lista criada, cada vez que passa uma indice diferente o pymas muda de expressão, mas o principal é a variavel encerrar que recebe originalmente False, mas se ela se tornar True por conta daquela função de tool calling, o Pymas dá um tchau e o programa fecha, se não fechar ele irá repetir o loop do while True e a conversa continua.

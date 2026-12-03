@@ -33,7 +33,7 @@ else:
     cor_invisivel = "#222222"
 root = Tk()
 
-mascot = Path(__file__).parent / "/home/linux/Downloads/outros mais recentes/vs/PymasprojetoAIassistent/mascot"
+mascot = Path(__file__).parent / "/home/linux/Downloads/outros mais recentes/vs/Pymasprojeto/PymasIA/Assets/mascot"
 
 sprits = {
     "bravo": tkinter.PhotoImage(file=str(mascot / "pymasangry.png")),

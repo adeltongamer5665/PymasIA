@@ -1,0 +1,4 @@
+playsound3
+tkinter
+emoji
+ollama
