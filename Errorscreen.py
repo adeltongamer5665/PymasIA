@@ -51,31 +51,3 @@ Error(
         playsound("Pymasprojeto/PymasIA/Assets/Sounds/metallicwindows7.mp3", block=False)
         time.sleep(0.5)
         sys.exit(0)
-
-log="""ntes/vs/.venv/bin/python" "/home/linux/Downloads/outros mais recentes/vs/Pymasprojeto/PymasIA/Errorscreen.py"
-Traceback (most recent call last):
-  File "/home/linux/Downloads/outros mais recentes/vs/Pymasprojeto/PymasIA/Errorscreen.py", line 26, in <module>
-    c1 = Error()
-         ^^^^^^^
-TypeError: Error.__init__() missing 1 required positional argument: 'msg_error
-ntes/vs/.venv/bin/python" "/home/linux/Downloads/outros mais recentes/vs/Pymasprojeto/PymasIA/Errorscreen.py"
-Traceback (most recent call last):
-  File "/home/linux/Downloads/outros mais recentes/vs/Pymasprojeto/PymasIA/Errorscreen.py", line 26, in <module>
-    c1 = Error()
-         ^^^^^^^
-TypeError: Error.__init__() missing 1 required positional argument: 'msg_error
-ntes/vs/.venv/bin/python" "/home/linux/Downloads/outros mais recentes/vs/Pymasprojeto/PymasIA/Errorscreen.py"
-Traceback (most recent call last):
-  File "/home/linux/Downloads/outros mais recentes/vs/Pymasprojeto/PymasIA/Errorscreen.py", line 26, in <module>
-    c1 = Error()
-         ^^^^^^^
-TypeError: Error.__init__() missing 1 required positional argument: 'msg_error
-ntes/vs/.venv/bin/python" "/home/linux/Downloads/outros mais recentes/vs/Pymasprojeto/PymasIA/Errorscreen.py"
-Traceback (most recent call last):
-  File "/home/linux/Downloads/outros mais recentes/vs/Pymasprojeto/PymasIA/Errorscreen.py", line 26, in <module>
-    c1 = Error()
-         ^^^^^^^
-TypeError: Error.__init__() missing 1 required positional argument: 'msg_error'"""
-
-
-Error(str(log))
