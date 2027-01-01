@@ -1,3 +1,6 @@
+#Atenção: Esse Projeto é inspirado no software PAIcom criado pelo Ovidiu Dendrino
+#e os assets foram adquiridos no site picrew.me/en/image_maker/2377345 por @MIGHTBEMOD
+
 Conceito:
 O Pymas é um agente visual de inteligência artificial com um visual Furry Protogen. 
 
